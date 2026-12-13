@@ -2,7 +2,7 @@
 
 ## Live demo
 
-**Try it here:** _(deployment link coming)_
+**Try it here:** https://voice-email-system-y2ya.onrender.com
 
 Use Chrome (the Web Speech API needs it) and allow microphone access. Log in with a Gmail address and a Gmail **app password** (not your normal password — create one under Google Account → Security → App passwords). Note: the free hosting tier blocks outgoing email ports, so reading and voice navigation work live, while sending is restricted by the host; run locally for the full send flow. The free tier also sleeps when idle, so the first visit may take about a minute to wake.
 
