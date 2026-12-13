@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Voice-Based Email System{% endblock %}</title>
+  <meta name="description" content="A hands-free, voice-controlled email system built for visually impaired users.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark" aria-hidden="true">◐</span>
+        <span class="brand-text">Voice&nbsp;Email</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{{ url_for('index') }}" {% if request.path == url_for('index') %}aria-current="page"{% endif %}>Home</a>
+        <a href="{{ url_for('settings_page') }}" {% if request.path == url_for('settings_page') %}aria-current="page"{% endif %}>Settings</a>
+        <a href="{{ url_for('help_page') }}" {% if request.path == url_for('help_page') %}aria-current="page"{% endif %}>Help</a>
+        <form method="post" action="{{ url_for('logout_form') }}" id="nav-logout-form" hidden>
+          <button type="submit" class="nav-logout" id="nav-logout">Log out</button>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>Voice-Based Email System &mdash; a final year project for accessible, independent email access.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/voice-controller.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

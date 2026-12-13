@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Voice Email &mdash; Your Inbox{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-heading">
+  <p class="eyebrow">Signed in as {{ email }}</p>
+  <h1 id="hero-heading">What do you want to do?</h1>
+  <p class="hero-sub">
+    You're already listening &mdash; just say a command. Every reply is spoken
+    aloud as well as shown below, so you never need to look at the screen.
+    Click the microphone if you ever want to turn it off.
+  </p>
+
+  <div class="mic-stage">
+    <button type="button" id="mic-button" class="mic-button" aria-pressed="false">
+      <span class="mic-ring" aria-hidden="true"></span>
+      <span class="mic-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+      </span>
+      <span class="mic-label" id="mic-label">Stop listening</span>
+    </button>
+
+    <p id="status-text" class="status-text" role="status" aria-live="assertive">
+      Starting up&hellip; the microphone will begin listening automatically.
+    </p>
+  </div>
+</section>
+
+<section class="panels">
+  <section class="panel commands-panel" aria-labelledby="commands-heading">
+    <h2 id="commands-heading">Things you can say</h2>
+    <ul class="say-list">
+      <li><span class="say-chip">SAY:</span> read my inbox</li>
+      <li><span class="say-chip">SAY:</span> read email 2</li>
+      <li><span class="say-chip">SAY:</span> compose new email</li>
+      <li><span class="say-chip">SAY:</span> reply</li>
+      <li><span class="say-chip">SAY:</span> delete this email</li>
+      <li><span class="say-chip">SAY:</span> go to sent folder</li>
+      <li><span class="say-chip">SAY:</span> set voice speed to fast</li>
+      <li><span class="say-chip">SAY:</span> set default folder to inbox</li>
+      <li><span class="say-chip">SAY:</span> help</li>
+      <li><span class="say-chip">SAY:</span> log out</li>
+    </ul>
+  </section>
+
+  <section class="panel log-panel" aria-labelledby="log-heading">
+    <h2 id="log-heading">Conversation</h2>
+    <div id="conversation-log" class="conversation-log" aria-live="polite"></div>
+  </section>
+</section>
+
+<section class="panels">
+  <section class="panel inbox-panel" id="inbox-panel" hidden aria-labelledby="inbox-heading">
+    <h2 id="inbox-heading">Folder contents</h2>
+    <ol id="inbox-list" class="inbox-list"></ol>
+  </section>
+
+  <section class="panel email-panel" id="email-detail" hidden aria-labelledby="email-heading">
+    <h2 id="email-heading">Open email</h2>
+    <div id="email-detail-body"></div>
+  </section>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

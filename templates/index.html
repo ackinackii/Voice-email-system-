@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Voice Email &mdash; Log In{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-heading">
+  <p class="eyebrow">Hands-free &middot; Eyes-free &middot; Voice-only email</p>
+  <h1 id="hero-heading">Say it. We'll send it.</h1>
+  <p class="hero-sub">
+    Press the microphone and log in by voice, or use the typed form below.
+    Everything the system says is also spoken aloud, not just written on
+    screen &mdash; press the button, then listen.
+  </p>
+
+  <div class="mic-stage">
+    <button type="button" id="mic-button" class="mic-button" aria-pressed="false">
+      <span class="mic-ring" aria-hidden="true"></span>
+      <span class="mic-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+      </span>
+      <span class="mic-label" id="mic-label">Start listening</span>
+    </button>
+
+    <p id="status-text" class="status-text" role="status" aria-live="assertive">
+      {% if last_email %}
+        Click the microphone button, then say your app password to log in as {{ last_email }}. Or say a different email address to switch accounts.
+      {% else %}
+        Click the microphone button, then say your email address to log in.
+      {% endif %}
+    </p>
+  </div>
+</section>
+
+<section class="panel log-panel" aria-labelledby="log-heading">
+  <h2 id="log-heading">Conversation</h2>
+  <div id="conversation-log" class="conversation-log" aria-live="polite"></div>
+</section>
+
+<section class="panel login-panel" id="login-panel" aria-labelledby="login-heading">
+  <h2 id="login-heading">Prefer to type your login?</h2>
+  <p class="field-hint">
+    You can log in by voice above, or type your details here instead &mdash; useful
+    if you'd rather not say your app password out loud, or if you're a
+    confident typist. Either way leads to the same voice-controlled inbox,
+    and your app password is never spoken back or stored.
+  </p>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages" role="alert">
+      {% for category, message in messages %}
+      <p class="flash-message flash-{{ category }}">{{ message }}</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
+  <form method="post" action="{{ url_for('typed_login') }}" class="login-form" autocomplete="on">
+    <div class="form-row">
+      <label for="login-email">Email address</label>
+      <input type="email" id="login-email" name="email" required
+             autocomplete="username" placeholder="you@gmail.com"
+             value="{{ last_email or '' }}">
+    </div>
+
+    <div class="form-row">
+      <label for="login-provider">Provider</label>
+      <select id="login-provider" name="provider">
+        <option value="">Auto-detect from email address</option>
+        <option value="gmail">Gmail</option>
+        <option value="outlook">Outlook / Hotmail</option>
+        <option value="yahoo">Yahoo Mail</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label for="login-password">App password</label>
+      <div class="password-field">
+        <input type="password" id="login-password" name="app_password" required
+               autocomplete="current-password">
+        <button type="button" id="toggle-password" class="toggle-password" aria-pressed="false">
+          Show
+        </button>
+      </div>
+      <p class="field-hint">
+        Not your regular email password. See the
+        <a href="{{ url_for('help_page') }}">Help page</a> for how to create one.
+      </p>
+    </div>
+
+    <button type="submit" class="primary-button">Log in</button>
+  </form>
+
+  {% if last_email %}
+  <form method="post" action="{{ url_for('forget_email') }}" class="forget-email-form">
+    <button type="submit" class="link-button">Not {{ last_email }}? Use a different account</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="panel commands-panel" aria-labelledby="commands-heading">
+  <h2 id="commands-heading">Signing in by voice</h2>
+  <ul class="say-list">
+    <li><span class="say-chip">SAY:</span> my email is user@gmail.com</li>
+    <li><span class="say-chip">SAY:</span> spell it <span class="help-note">(to enter a hard-to-recognize name letter by letter)</span></li>
+    <li><span class="say-chip">SAY:</span> your app password, once asked</li>
+    <li><span class="say-chip">SAY:</span> log in <span class="help-note">(to confirm and actually sign in)</span></li>
+    <li><span class="say-chip">SAY:</span> cancel <span class="help-note">(to start over at any point)</span></li>
+    <li><span class="say-chip">SAY:</span> help</li>
+  </ul>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}

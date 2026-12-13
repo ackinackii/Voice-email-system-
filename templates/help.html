@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Voice Email &mdash; Help{% endblock %}
+
+{% block content %}
+<section class="narrow-page" aria-labelledby="help-heading">
+  <p class="eyebrow">Help</p>
+  <h1 id="help-heading">Every command, in plain speech</h1>
+  <p class="hero-sub">You never need to look at this page to use it &mdash; say &ldquo;help&rdquo;
+    at any time and the system will read this list aloud. It's here in writing too,
+    for anyone testing or demonstrating the system.</p>
+
+  <div class="help-groups">
+    <article class="help-group">
+      <h2>Logging in</h2>
+      <ul class="say-list">
+        <li><span class="say-chip">SAY:</span> my email is user@gmail.com</li>
+        <li><span class="say-chip">SAY:</span> my password is your app password</li>
+        <li><span class="say-chip">SAY:</span> gmail &nbsp;/&nbsp; outlook &nbsp;/&nbsp; yahoo
+          <span class="help-note">(only if the system asks which provider you use)</span></li>
+      </ul>
+    </article>
+
+    <article class="help-group">
+      <h2>Reading email</h2>
+      <ul class="say-list">
+        <li><span class="say-chip">SAY:</span> read my inbox</li>
+        <li><span class="say-chip">SAY:</span> read email 3</li>
+        <li><span class="say-chip">SAY:</span> go to sent folder</li>
+        <li><span class="say-chip">SAY:</span> go to trash</li>
+        <li><span class="say-chip">SAY:</span> go to inbox</li>
+      </ul>
+    </article>
+
+    <article class="help-group">
+      <h2>Writing email</h2>
+      <ul class="say-list">
+        <li><span class="say-chip">SAY:</span> compose new email</li>
+        <li><span class="say-chip">SAY:</span> reply <span class="help-note">(after reading an email)</span></li>
+        <li><span class="say-chip">SAY:</span> skip <span class="help-note">(to leave the subject blank)</span></li>
+        <li><span class="say-chip">SAY:</span> send <span class="help-note">(to confirm sending)</span></li>
+        <li><span class="say-chip">SAY:</span> cancel <span class="help-note">(to discard a draft)</span></li>
+      </ul>
+    </article>
+
+    <article class="help-group">
+      <h2>Managing email</h2>
+      <ul class="say-list">
+        <li><span class="say-chip">SAY:</span> delete this email</li>
+        <li><span class="say-chip">SAY:</span> delete email 4</li>
+        <li><span class="say-chip">SAY:</span> delete <span class="help-note">(to confirm deletion)</span></li>
+      </ul>
+    </article>
+
+    <article class="help-group">
+      <h2>System</h2>
+      <ul class="say-list">
+        <li><span class="say-chip">SAY:</span> help</li>
+        <li><span class="say-chip">SAY:</span> set voice speed to slow, normal, or fast</li>
+        <li><span class="say-chip">SAY:</span> settings</li>
+        <li><span class="say-chip">SAY:</span> log out</li>
+      </ul>
+    </article>
+  </div>
+</section>
+{% endblock %}

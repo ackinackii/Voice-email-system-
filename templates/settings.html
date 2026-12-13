@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Voice Email &mdash; Settings{% endblock %}
+
+{% block content %}
+<section class="narrow-page" aria-labelledby="settings-heading">
+  <p class="eyebrow">Settings</p>
+  <h1 id="settings-heading">Your preferences</h1>
+
+  {% if logged_in %}
+  <p class="hero-sub">Signed in as {{ email }}. These preferences are saved to your account
+    and used every time you log in.</p>
+  {% else %}
+  <p class="hero-sub">Log in from the Home page first so your preferences can be saved to
+    your account. You can still preview the controls below.</p>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('save_settings') }}" class="settings-form">
+    <fieldset>
+      <legend>Voice speed</legend>
+      <p class="field-hint">How fast the system reads your emails and responses aloud.
+        You can also say &ldquo;set voice speed to fast&rdquo; at any time.</p>
+
+      <label class="radio-option">
+        <input type="radio" name="voice_speed" value="0.75" {% if prefs.voice_speed|float == 0.75 %}checked{% endif %}>
+        Slow
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="voice_speed" value="1.0" {% if prefs.voice_speed|float != 0.75 and prefs.voice_speed|float != 1.3 %}checked{% endif %}>
+        Normal
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="voice_speed" value="1.3" {% if prefs.voice_speed|float == 1.3 %}checked{% endif %}>
+        Fast
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Default folder on login</legend>
+      <p class="field-hint">Which folder the system opens automatically when you log in.</p>
+
+      <label class="radio-option">
+        <input type="radio" name="default_folder" value="inbox" {% if prefs.default_folder == 'inbox' %}checked{% endif %}>
+        Inbox
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="default_folder" value="sent" {% if prefs.default_folder == 'sent' %}checked{% endif %}>
+        Sent
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="default_folder" value="trash" {% if prefs.default_folder == 'trash' %}checked{% endif %}>
+        Trash
+      </label>
+    </fieldset>
+
+    <button type="submit" class="primary-button">Save settings</button>
+  </form>
+</section>
+{% endblock %}
